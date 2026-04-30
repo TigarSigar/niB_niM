@@ -1,0 +1,13 @@
+name: ni-b-ni-m
+
+services:
+  ni-b-ni-m:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    volumes:
+      - ./leads:/app/leads
+    restart: unless-stopped
